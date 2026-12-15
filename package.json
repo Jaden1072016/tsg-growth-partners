@@ -1,0 +1,14 @@
+{
+  "name": "tsg-growth-partners",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing site for TSG Growth Partners. Static HTML/CSS, no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "preview": "npm run build && node tools/serve.mjs dist",
+    "dev": "node tools/serve.mjs src",
+    "logos": "python3 tools/build-logos.py"
+  },
+  "engines": { "node": ">=18" }
+}
