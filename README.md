@@ -16,7 +16,7 @@ src/                  ← the site (edit here)
     logo/             ← logo system (transparent SVGs)
 tools/
   build.mjs           ← copies src → dist, stamps year, checks anchors/local files
-  serve.mjs           ← tiny local preview server
+  serve.mjs           ← tiny static server (local preview and Railway); noindex except on tsggrowth.com, www → apex redirect
   build-logos.py      ← regenerates every logo SVG from one geometric construction
   render-icons.cjs    ← optional: re-renders apple-touch-icon.png (needs Playwright)
 docs/previews/        ← screenshots + logo sheet for review
