@@ -18,7 +18,7 @@
   --wrap: 1080px;
   --measure: 40rem;
   --radius: 18px;
-  --header-h: 64px;
+  --header-h: 76px;
 
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -46,7 +46,7 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 650; letter-spacing: -0.022em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; line-height: 1.12; font-weight: 650; letter-spacing: -0.012em; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
@@ -123,7 +123,7 @@ a:hover { color: var(--navy-hover); }
 }
 
 .brand { display: inline-flex; border-radius: 8px; }
-.brand img { height: 46px; width: auto; }
+.brand img { height: 58px; width: auto; }
 
 .site-nav { display: flex; align-items: center; gap: 28px; }
 .site-nav ul { display: flex; gap: 26px; }
@@ -151,7 +151,7 @@ a:hover { color: var(--navy-hover); }
 
 /* ---------- Hero ---------- */
 
-.hero { padding: clamp(72px, 12vw, 148px) 0 clamp(64px, 9vw, 112px); text-align: center; }
+.hero { padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); text-align: center; }
 
 .eyebrow {
   font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
@@ -160,7 +160,7 @@ a:hover { color: var(--navy-hover); }
 
 .hero h1 {
   font-size: clamp(2.5rem, 6.4vw, 4.75rem);
-  letter-spacing: -0.035em; line-height: 1.04;
+  letter-spacing: -0.02em; line-height: 1.08;
   max-width: 15ch; margin: 0 auto;
 }
 
@@ -206,7 +206,7 @@ a:hover { color: var(--navy-hover); }
 .section-tint { background: var(--paper-2); }
 
 .section-head { max-width: var(--measure); margin-bottom: clamp(40px, 6vw, 64px); }
-.section-head h2 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.03em; }
+.section-head h2 { font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -0.018em; }
 .section-intro { margin-top: 20px; font-size: 1.125rem; color: var(--ink-2); }
 
 .cards { display: grid; gap: 20px; }
@@ -242,7 +242,7 @@ a:hover { color: var(--navy-hover); }
   font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-3); margin-bottom: 20px;
 }
-.industry h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; }
+.industry h3 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.015em; }
 .industry-lead { margin-top: 16px; font-size: 1.125rem; color: var(--ink); line-height: 1.5; }
 .industry-detail { margin: 32px 0 0; border-top: 1px solid var(--line); }
 .industry-detail div { padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -290,7 +290,7 @@ a:hover { color: var(--navy-hover); }
   text-align: center;
 }
 .contact h2 {
-  font-size: clamp(2.125rem, 5vw, 3.5rem); letter-spacing: -0.032em; line-height: 1.08;
+  font-size: clamp(2.125rem, 5vw, 3.5rem); letter-spacing: -0.018em; line-height: 1.12;
   max-width: 18ch; margin: 0 auto;
 }
 .contact-lead { margin: 24px auto 0; max-width: 32rem; font-size: 1.125rem; color: #b9c0cc; }
@@ -330,7 +330,7 @@ a:hover { color: var(--navy-hover); }
 
 .email-dialog-inner { position: relative; padding: 32px 28px 28px; }
 .dialog-mark { width: auto; height: 30px; margin-bottom: 18px; }
-.email-dialog h2 { font-size: 1.375rem; letter-spacing: -0.02em; }
+.email-dialog h2 { font-size: 1.375rem; letter-spacing: -0.012em; }
 .dialog-lead { margin-top: 8px; color: var(--ink-2); font-size: .9875rem; }
 
 .dialog-close {
@@ -436,9 +436,10 @@ a:hover { color: var(--navy-hover); }
 }
 
 @media (max-width: 640px) {
+  :root { --header-h: 64px; }
   body { font-size: 1rem; }
   .wrap { padding: 0 20px; }
-  .brand img { height: 42px; }
+  .brand img { height: 48px; }
   .cards-2 { grid-template-columns: 1fr; }
   .card, .card-plain { padding: 26px 24px 28px; }
   .split { grid-template-columns: 1fr; }
