@@ -12,10 +12,73 @@
     "Thanks,"
   ].join("\n");
 
-  // Pre-fill email links with a short subject and prompts.
-  var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(SUBJECT) +
-    "&body=" + encodeURIComponent(BODY);
-  document.querySelectorAll("[data-mailto]").forEach(function (a) { a.href = href; });
+  var subject = encodeURIComponent(SUBJECT);
+  var body = encodeURIComponent(BODY);
+  var to = encodeURIComponent(EMAIL);
+  var compose = {
+    mailto: "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body,
+    gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + subject + "&body=" + body,
+    outlook: "https://outlook.office.com/mail/deeplink/compose?to=" + to + "&subject=" + subject + "&body=" + body
+  };
+
+  // Email buttons: a bare mailto: link does nothing when no email app is set up
+  // (common with webmail and in-app browsers), so open a small panel instead.
+  var dialog = document.getElementById("email-dialog");
+  var status = dialog && dialog.querySelector(".dialog-status");
+  var canDialog = dialog && typeof dialog.showModal === "function";
+
+  document.querySelectorAll("[data-mailto]").forEach(function (a) {
+    a.href = compose.mailto;
+    if (!canDialog) return;
+    a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (typeof setMenu === "function") setMenu(false);
+      status.textContent = "";
+      dialog.showModal();
+    });
+  });
+
+  if (canDialog) {
+    dialog.querySelectorAll("[data-compose]").forEach(function (a) {
+      a.href = compose[a.getAttribute("data-compose")];
+      a.addEventListener("click", function () {
+        // Leave the panel open after "Email app" in case nothing is configured.
+        if (a.getAttribute("data-compose") !== "mailto") dialog.close();
+        else status.textContent = "If nothing opened, copy the address or use Gmail or Outlook.";
+      });
+    });
+    dialog.querySelector("[data-close]").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+    dialog.querySelector("[data-copy]").addEventListener("click", function () {
+      copyText(EMAIL).then(function () {
+        status.textContent = "Email address copied.";
+      }, function () {
+        selectAddress();
+        status.textContent = "Press Ctrl+C (or ⌘C) to copy the selected address.";
+      });
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      dialog.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      ta.remove();
+      ok ? resolve() : reject();
+    });
+  }
+  function selectAddress() {
+    var range = document.createRange();
+    range.selectNodeContents(dialog.querySelector(".dialog-email"));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
 
   // Current year in the footer.
   document.querySelectorAll("[data-year]").forEach(function (el) {
@@ -51,20 +114,6 @@
   function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  // Copy email address (only shown where the Clipboard API exists).
-  var copyBtn = document.querySelector("[data-copy]");
-  var status = document.querySelector(".copy-status");
-  if (copyBtn && navigator.clipboard && window.isSecureContext) {
-    copyBtn.hidden = false;
-    copyBtn.addEventListener("click", function () {
-      navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(function () {
-        status.textContent = "Email address copied.";
-      }, function () {
-        status.textContent = "Couldn’t copy. The address is " + EMAIL + ".";
-      });
-    });
-  }
 
   // Gentle reveal on scroll, skipped for reduced-motion users.
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

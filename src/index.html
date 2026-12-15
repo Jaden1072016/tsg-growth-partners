@@ -228,8 +228,6 @@
         </ol>
         <div class="contact-actions">
           <a class="button button-light" data-mailto href="mailto:principal@tsggrowth.com">Email principal@tsggrowth.com</a>
-          <button class="text-button" type="button" data-copy="principal@tsggrowth.com" hidden>Copy email address</button>
-          <span class="copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>
     </section>
@@ -244,5 +242,30 @@
       </p>
     </div>
   </footer>
+
+  <!-- Opened by any [data-mailto] button (see main.js). Without JS those buttons are plain mailto links. -->
+  <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-dialog-title">
+    <div class="email-dialog-inner">
+      <button class="dialog-close" type="button" data-close aria-label="Close">
+        <span aria-hidden="true"></span>
+      </button>
+      <img class="dialog-mark" src="assets/logo/tsg-monogram.svg" alt="" width="44" height="44">
+      <h2 id="email-dialog-title">Email TSG Growth Partners</h2>
+      <p class="dialog-lead">Tell us what you sell, where you operate, and the customers you want to reach.</p>
+
+      <div class="dialog-address">
+        <span class="dialog-email">principal@tsggrowth.com</span>
+        <button class="dialog-copy" type="button" data-copy>Copy</button>
+      </div>
+      <p class="dialog-status" role="status" aria-live="polite"></p>
+
+      <p class="dialog-label">Open a new message in</p>
+      <div class="dialog-options">
+        <a class="dialog-option" data-compose="mailto" href="mailto:principal@tsggrowth.com">Email app</a>
+        <a class="dialog-option" data-compose="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=principal@tsggrowth.com" target="_blank" rel="noopener">Gmail</a>
+        <a class="dialog-option" data-compose="outlook" href="https://outlook.office.com/mail/deeplink/compose?to=principal@tsggrowth.com" target="_blank" rel="noopener">Outlook</a>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

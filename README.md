@@ -9,7 +9,7 @@ It has no runtime dependencies, frameworks, external fonts, analytics or trackin
 src/                  ← the site (edit here)
   index.html
   styles.css
-  main.js             ← mobile menu, pre-filled email links, copy-email, footer year, subtle reveal
+  main.js             ← mobile menu, email panel (app/Gmail/Outlook/copy), footer year, subtle reveal
   robots.txt, sitemap.xml
   assets/
     apple-touch-icon.png
@@ -68,6 +68,7 @@ Colours: navy `#12305A`, ink `#0E1116`, white `#FFFFFF`.
 
 ## Common edits
 
-- **Email address / pre-filled message:** `EMAIL`, `SUBJECT` and `BODY` at the top of `src/main.js`. Also update the plain `mailto:` hrefs in `index.html`, which are the no-JS fallback.
+- **Email buttons:** every email button opens a small panel with the address, a Copy button, and links to compose in the visitor's email app, Gmail or Outlook. A plain `mailto:` link silently does nothing when no email app is set up, so the panel always gives a working path. Without JavaScript the buttons fall back to `mailto:` links.
+- **Email address / pre-filled message:** `EMAIL`, `SUBJECT` and `BODY` at the top of `src/main.js`. Also update the address in `index.html` (the `mailto:` hrefs and the panel).
 - **Booking link:** none exists yet. When you have one, add a second button next to the email button in the Contact section.
 - **Pricing:** there's a marked placeholder comment in `index.html` between How It Works and Why TSG. Add a `<section id="pricing">` there and a nav link.

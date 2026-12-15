@@ -104,13 +104,6 @@ a:hover { color: var(--navy-hover); }
 .text-link span { transition: transform .2s var(--ease); }
 .text-link:hover span { transform: translateX(3px); }
 
-.text-button {
-  appearance: none; border: 0; background: none; cursor: pointer;
-  font: inherit; font-weight: 600; color: #c9d3e3;
-  min-height: 44px; padding: 0 4px;
-  text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #5b6372;
-}
-.text-button:hover { color: #fff; }
 
 /* ---------- Header ---------- */
 
@@ -321,8 +314,69 @@ a:hover { color: var(--navy-hover); }
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px;
 }
 .contact .button-light { max-width: 100%; }
-.copy-status { flex-basis: 100%; min-height: 1.5em; font-size: .9375rem; color: #9fb4d6; }
 .contact :focus-visible { outline-color: #8fb4ff; }
+
+/* ---------- Email dialog ---------- */
+
+.email-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0; border: 0; border-radius: 22px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(14, 17, 22, .35), 0 0 0 1px rgba(14, 17, 22, .06);
+}
+.email-dialog::backdrop { background: rgba(14, 17, 22, .45); }
+.email-dialog[open] { animation: dialog-in .22s var(--ease); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+.email-dialog-inner { position: relative; padding: 32px 28px 28px; }
+.dialog-mark { width: 44px; height: 44px; margin-bottom: 18px; }
+.email-dialog h2 { font-size: 1.375rem; letter-spacing: -0.02em; }
+.dialog-lead { margin-top: 8px; color: var(--ink-2); font-size: .9875rem; }
+
+.dialog-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--paper-2); cursor: pointer;
+}
+.dialog-close:hover { background: var(--line); }
+.dialog-close span, .dialog-close span::before {
+  position: absolute; left: 13px; top: 19.25px; width: 14px; height: 1.5px; background: var(--ink);
+  transform: rotate(45deg);
+}
+.dialog-close span::before { content: ""; left: 0; top: 0; transform: rotate(90deg); }
+
+.dialog-address {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 22px; padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2);
+}
+.dialog-email { font-weight: 600; font-size: 1rem; white-space: nowrap; user-select: all; }
+.dialog-copy {
+  flex: none; min-height: 40px; padding: 0 16px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer;
+}
+.dialog-copy:hover { border-color: var(--ink-3); }
+.dialog-status { min-height: 1.4em; margin-top: 8px; font-size: .875rem; color: var(--navy); }
+
+.dialog-label { margin-top: 10px; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.dialog-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.dialog-option {
+  display: flex; align-items: center; justify-content: center; min-height: 48px;
+  border-radius: 12px; background: var(--navy); color: #fff;
+  font-weight: 600; font-size: .9375rem; text-decoration: none; text-align: center;
+}
+.dialog-option:hover { background: var(--navy-hover); color: #fff; }
+
+@media (max-width: 480px) {
+  .email-dialog-inner { padding: 26px 20px 20px; }
+  .dialog-address { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 12px 12px; text-align: center; }
+  .dialog-copy { min-height: 44px; }
+}
+@media (max-width: 340px) {
+  .dialog-options { grid-template-columns: 1fr; }
+  .dialog-email { font-size: .9375rem; }
+}
 
 /* ---------- Footer ---------- */
 
