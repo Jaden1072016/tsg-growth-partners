@@ -16,7 +16,7 @@ src/                  ← the site (edit here)
     logo/             ← logo system (transparent SVGs)
 tools/
   build.mjs           ← copies src → dist, stamps year, checks anchors/local files
-  serve.mjs           ← tiny static server (local preview and Railway); noindex except on tsggrowth.com, www → apex redirect
+  serve.mjs           ← tiny static server (local preview and Railway); noindex except on www.tsggrowth.com, bare domain → www redirect
   build-logos.py      ← regenerates every logo SVG from one geometric construction
   render-icons.cjs    ← optional: re-renders apple-touch-icon.png (needs Playwright)
 docs/previews/        ← screenshots + logo sheet for review
@@ -47,9 +47,11 @@ This writes the deployable site to `dist/`. The build fails if an in-page anchor
 - **Netlify / Cloudflare Pages / Vercel:** build command `npm run build`, output directory `dist`.
 - **Any web server or S3-style bucket:** upload the contents of `dist/`.
 
-Then point `tsggrowth.com` at the host following that host's custom-domain guide.
+Then point the domain at the host following that host's custom-domain guide.
 Do this only after you've reviewed the site, because it replaces the current website.
-The canonical URL is already set to `https://tsggrowth.com/`.
+The canonical URL is `https://www.tsggrowth.com/`. GoDaddy can't point a bare domain at a hostname, so `www` is the main address and GoDaddy forwards `tsggrowth.com` to it (301).
+
+**Current live setup:** Railway service `website` (project `tsg-growth-partners`) serves `www.tsggrowth.com` and redeploys on every push to `main`. DNS at GoDaddy: `www` CNAME → Railway, `_railway-verify.www` TXT, and domain forwarding `tsggrowth.com` → `https://www.tsggrowth.com`.
 
 ## Logo files (`src/assets/logo/`)
 

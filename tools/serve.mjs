@@ -1,12 +1,14 @@
 // Minimal static file server for local and hosted use: node tools/serve.mjs [dir] [port]
-// - On the canonical domain (tsggrowth.com) pages are indexable.
+// - On the canonical domain (www.tsggrowth.com) pages are indexable.
 // - On any other host (Railway preview URL, localhost) it sends X-Robots-Tag: noindex.
-// - www.tsggrowth.com permanently redirects to https://tsggrowth.com.
+// - tsggrowth.com, if it ever reaches this server, permanently redirects to https://www.tsggrowth.com.
+//   (At GoDaddy the bare domain is handled by GoDaddy's own forwarding to www.)
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, extname, normalize, resolve } from "node:path";
 
-const CANONICAL_HOST = "tsggrowth.com";
+const CANONICAL_HOST = "www.tsggrowth.com";
+const BARE_HOST = "tsggrowth.com";
 const dir = resolve(process.argv[2] || "dist");
 const port = Number(process.argv[3] || process.env.PORT || 4173);
 const types = {
@@ -18,7 +20,7 @@ const types = {
 createServer(async (req, res) => {
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(":")[0].toLowerCase();
 
-  if (host === "www." + CANONICAL_HOST) {
+  if (host === BARE_HOST) {
     res.writeHead(301, { Location: "https://" + CANONICAL_HOST + req.url });
     return res.end();
   }
