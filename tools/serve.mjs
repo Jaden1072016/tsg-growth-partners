@@ -1,4 +1,5 @@
-// Minimal static file server for local preview: node tools/serve.mjs [dir] [port]
+// Minimal static file server for local and hosted previews: node tools/serve.mjs [dir] [port]
+// Sends X-Robots-Tag: noindex so preview URLs are not indexed by search engines.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, extname, normalize, resolve } from "node:path";
@@ -18,7 +19,7 @@ createServer(async (req, res) => {
     if (!file.startsWith(dir)) throw new Error("outside root");
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     const body = await readFile(file);
-    res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream", "X-Robots-Tag": "noindex" });
     res.end(body);
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain" });
