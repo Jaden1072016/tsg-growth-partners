@@ -5,7 +5,7 @@ All letterforms are drawn from one monoline construction (stroke centerlines,
 butt caps, miter joins) and clipped to the cap-height band, so the monogram and
 wordmark share a consistent geometry and need no font files.
 
-Usage: python3 tools/build-logos.py   (writes to src/assets/logo/)
+Usage: python3 tools/build-logos.py   (writes to brand/concept-logo/)
 """
 import math
 import os
@@ -14,7 +14,7 @@ NAVY = "#12305A"
 INK = "#0E1116"
 WHITE = "#FFFFFF"
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "src", "assets", "logo")
+OUT = os.path.join(os.path.dirname(__file__), "..", "brand", "concept-logo")
 
 
 def f(v):

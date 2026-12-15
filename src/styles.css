@@ -8,8 +8,8 @@
   --paper-2: #f6f6f3;
   --line: #e4e4df;
   --line-strong: #cfd0ca;
-  --navy: #12305a;
-  --navy-hover: #0c2346;
+  --navy: #02203a;      /* TSG brand navy, from the logo */
+  --navy-hover: #01162a;
   --navy-soft: #e9eef6;
   --dark: #0e1116;
   --dark-2: #1a1f27;
@@ -123,7 +123,7 @@ a:hover { color: var(--navy-hover); }
 }
 
 .brand { display: inline-flex; border-radius: 8px; }
-.brand img { height: 34px; width: auto; }
+.brand img { height: 46px; width: auto; }
 
 .site-nav { display: flex; align-items: center; gap: 28px; }
 .site-nav ul { display: flex; gap: 26px; }
@@ -329,7 +329,7 @@ a:hover { color: var(--navy-hover); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 
 .email-dialog-inner { position: relative; padding: 32px 28px 28px; }
-.dialog-mark { width: 44px; height: 44px; margin-bottom: 18px; }
+.dialog-mark { width: auto; height: 30px; margin-bottom: 18px; }
 .email-dialog h2 { font-size: 1.375rem; letter-spacing: -0.02em; }
 .dialog-lead { margin-top: 8px; color: var(--ink-2); font-size: .9875rem; }
 
@@ -385,7 +385,7 @@ a:hover { color: var(--navy-hover); }
   display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between;
   padding-top: 36px; padding-bottom: 40px;
 }
-.footer-inner img { height: 30px; width: auto; }
+.footer-inner img { height: 56px; width: auto; }
 .footer-meta { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: .875rem; }
 .footer-meta a { color: #d6dbe4; text-decoration: none; }
 .footer-meta a:hover { color: #fff; text-decoration: underline; }
@@ -438,7 +438,7 @@ a:hover { color: var(--navy-hover); }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
   .wrap { padding: 0 20px; }
-  .brand img { height: 30px; }
+  .brand img { height: 42px; }
   .cards-2 { grid-template-columns: 1fr; }
   .card, .card-plain { padding: 26px 24px 28px; }
   .split { grid-template-columns: 1fr; }

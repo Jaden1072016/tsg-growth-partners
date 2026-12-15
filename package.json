@@ -9,6 +9,7 @@
     "preview": "npm run build && node tools/serve.mjs dist",
     "dev": "node tools/serve.mjs src",
     "start": "node tools/serve.mjs dist",
+    "logo": "python3 tools/process-logo.py",
     "logos": "python3 tools/build-logos.py"
   },
   "engines": { "node": ">=18" }
